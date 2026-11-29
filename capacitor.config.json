@@ -1,5 +1,11 @@
-﻿{
+{
   "appId": "com.neonsnake.game",
   "appName": "NEON SNAKE",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }

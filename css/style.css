@@ -81,6 +81,12 @@
   /* Transitions */
   --anim-bounce: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   --anim-smooth: 0.2s ease;
+
+  /* Edge-to-edge Safe Area Insets (Chromium env() + Capacitor SystemBars CSS vars) */
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
 }
 
 /* ==========================================================================
@@ -213,8 +219,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
 }
 
 .screen {
@@ -256,7 +262,7 @@ body {
    SCREEN 1: HOME SCREEN DESIGN
    ========================================================================== */
 .screen-home {
-  padding: 1rem;
+  padding: max(1rem, calc(var(--safe-top) + 0.75rem)) max(1rem, var(--safe-right)) max(1rem, calc(var(--safe-bottom) + 0.75rem)) max(1rem, var(--safe-left));
 }
 
 .home-card {
@@ -449,7 +455,7 @@ body {
   align-items: center;
   justify-content: center;
   background: linear-gradient(180deg, #F0F9FF 0%, #F5F3FF 45%, #ECFDF5 100%);
-  padding: 1.25rem;
+  padding: max(1.25rem, calc(var(--safe-top) + 0.75rem)) max(1.25rem, var(--safe-right)) max(1.25rem, calc(var(--safe-bottom) + 0.75rem)) max(1.25rem, var(--safe-left));
   overflow: hidden;
   opacity: 1;
   transform: scale(1);
@@ -471,7 +477,7 @@ body {
 .loading-inner-card {
   width: 100%;
   max-width: 540px;
-  max-height: 94dvh;
+  max-height: calc(94dvh - var(--safe-top) - var(--safe-bottom));
   background: #FFFFFF;
   border: 3px solid #E2E8F0;
   border-radius: 32px;
@@ -1265,7 +1271,7 @@ body {
    ========================================================================== */
 .screen-game {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: max(0.75rem, calc(var(--safe-top) + 0.6rem)) max(1rem, var(--safe-right)) max(0.75rem, calc(var(--safe-bottom) + 0.6rem)) max(1rem, var(--safe-left));
   justify-content: flex-start;
   align-items: center;
   gap: 0.6rem;
@@ -1454,7 +1460,7 @@ body {
   height: 100dvh;
   background: rgba(48, 45, 53, 0.66);
   z-index: 1000;
-  padding: 1rem;
+  padding: max(1rem, calc(var(--safe-top) + 0.75rem)) max(1rem, var(--safe-right)) max(1rem, calc(var(--safe-bottom) + 0.75rem)) max(1rem, var(--safe-left));
 }
 
 .countdown-text {
@@ -1644,7 +1650,7 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 100;
-  padding: 1rem;
+  padding: max(1rem, calc(var(--safe-top) + 0.75rem)) max(1rem, var(--safe-right)) max(1rem, calc(var(--safe-bottom) + 0.75rem)) max(1rem, var(--safe-left));
 }
 
 .modal-card {
@@ -1653,7 +1659,7 @@ body {
   border-radius: 28px;
   width: 100%;
   max-width: 480px;
-  max-height: 88vh;
+  max-height: calc(88dvh - var(--safe-top) - var(--safe-bottom));
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
@@ -2198,8 +2204,8 @@ input:checked + .slider:before {
 /* Toast Notifications */
 .toast-container {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: calc(var(--safe-top) + 1rem);
+  right: calc(var(--safe-right) + 1rem);
   z-index: 1000;
   display: flex;
   flex-direction: column;
